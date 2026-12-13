@@ -1,22 +1,8 @@
-import chance from './chance'
+import { chance } from './chance';
 
-import { exampleResource, exampleResourceBody } from './api/example-resource'
+export default chance;
 
-import { exampleEntityRecord } from './db/example-entity'
-
-import {
-  integerId,
-  modifiedFields,
-  status,
-} from './utils/helpers'
-
-chance.mixin({
-  exampleEntityRecord,
-  exampleResource,
-  exampleResourceBody,
-  integerId,
-  modifiedFields,
-  status,
-})
-
-export default chance
+export * from './application/context';
+export * from './book/dto';
+export * from './book/entity';
+export * from './common/model';
