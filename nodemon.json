@@ -1,8 +1,8 @@
 {
   "delay": 500,
-  "exec": "npm run build && npm start",
+  "exec": "npm start",
   "ext": "ts",
-  "ignore": ["**/*.test.ts", "node_modules"],
+  "ignore": ["**/*.spec.ts", "node_modules"],
   "restartable": "rs",
   "watch": ["src"]
 }

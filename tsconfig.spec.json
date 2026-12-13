@@ -1,0 +1,11 @@
+{
+  "extends": "./tsconfig.json",
+  "compilerOptions": {
+    "module": "ESNext",
+    "moduleResolution": "bundler",
+    "allowImportingTsExtensions": true,
+    "isolatedModules": true,
+    "incremental": false
+  },
+  "include": ["src/**/*.ts", "test/**/*.ts", "test/**/*.mts", "vitest.config.mts"]
+}
