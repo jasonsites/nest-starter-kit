@@ -1,29 +1,23 @@
-FROM node:18 as base
-ENV APP=/home/app
-WORKDIR $APP
-COPY package*.json $APP/
-RUN npm config set depth=0
-RUN npm ci --only=production
+FROM node:26-slim AS base
+WORKDIR /home/node/app
+COPY --chown=node:node package*.json ./
 
-
-FROM base as build
-COPY tsconfig.json $APP/
+FROM base AS build
 RUN npm ci
-COPY . $APP
+COPY --chown=node:node . .
 RUN npm run build
 
-
-# FROM gcr.io/distroless/nodejs:18
-FROM node:18-slim
-ENV NODE_ENV=production
-ENV APP=/home/app
-WORKDIR $APP
-COPY --chown=node:node --from=base $APP/node_modules $APP/node_modules
-COPY --chown=node:node --from=build $APP/config $APP/config
-COPY --chown=node:node --from=build $APP/dist $APP/dist
-COPY --chown=node:node --from=build $APP/package.json $APP/package.json
+FROM build AS dev
+ENV NODE_ENV=development
+RUN chown -R node:node dist && chown node:node .
 USER node
+EXPOSE 9000
+CMD ["npm", "run", "start:dev"]
 
-EXPOSE 9002
-
-CMD ["npm", "run", "start"]
+FROM base AS prod
+ENV NODE_ENV=production
+RUN npm ci --omit=dev
+COPY --chown=node:node --from=build /home/node/app/dist ./dist
+USER node
+EXPOSE 9000
+CMD ["node", "dist/main"]
