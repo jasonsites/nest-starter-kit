@@ -2,7 +2,7 @@ import { HttpStatus, INestApplication } from '@nestjs/common';
 import { Database } from 'src/database';
 import request from 'supertest';
 import { assertResponseCreate } from 'test/assertions/book/response';
-import { BookDTORequestCreateFX } from 'test/fixtures';
+import { BookDtoRequestCreateFx } from 'test/fixtures';
 import { TestHarness } from 'test/harness/harness';
 
 describe('[Integration] book create', () => {
@@ -33,7 +33,7 @@ describe('[Integration] book create', () => {
   });
 
   it('[POST] book create fails on db client exception', () => {
-    const dto = new BookDTORequestCreateFX().build();
+    const dto = new BookDtoRequestCreateFx().build();
 
     vi.spyOn(client, 'insertInto').mockImplementation(() => {
       throw new Error('client exception');
@@ -47,7 +47,7 @@ describe('[Integration] book create', () => {
   });
 
   it('[POST] book create succeeds', () => {
-    const dto = new BookDTORequestCreateFX().build();
+    const dto = new BookDtoRequestCreateFx().build();
 
     return request(app.getHttpServer())
       .post('/domain/books')

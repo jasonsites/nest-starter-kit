@@ -4,13 +4,13 @@ import { BookEntityModel } from 'src/modules/book/repository';
 import { uuidv7 } from 'uuidv7';
 
 import { chance } from '../chance';
-import { MetaFieldsFX } from '../common/model';
+import { MetaFieldsFx } from '../common/model';
 
-export class BookEntityModelFX {
+export class BookEntityModelFx {
   private model: BookEntityModel;
 
   constructor() {
-    this.model = { record: new BookRecordFX().build() };
+    this.model = { record: new BookRecordFx().build() };
   }
 
   record(x: Selectable<BookEntity>) {
@@ -23,7 +23,7 @@ export class BookEntityModelFX {
   }
 }
 
-export class BookRecordFX extends MetaFieldsFX {
+export class BookRecordFx extends MetaFieldsFx {
   private entity: Selectable<BookEntity>;
 
   constructor() {
@@ -44,7 +44,7 @@ export class BookRecordFX extends MetaFieldsFX {
     return this;
   }
 
-  tenantID(x: string) {
+  tenantId(x: string) {
     this.entity.tenant_id = x;
     return this;
   }

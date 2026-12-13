@@ -1,7 +1,7 @@
 import { ContextService } from 'src/packages/context';
 import { Kysely, PostgresDialect, sql } from 'kysely';
 import { Pool } from 'pg';
-import { ContextDataFX } from 'test/fixtures';
+import { ContextDataFx } from 'test/fixtures';
 import * as mock from 'test/mocks';
 
 import { FilterManager } from './filter-manager';
@@ -11,7 +11,7 @@ type DB = { sample: { id: number; value: number | null }; related: { sample_id: 
 
 describe('filter manager SQL', () => {
   const client = new Kysely<DB>({ dialect: new PostgresDialect({ pool: new Pool() }) });
-  const context = new mock.ContextService(new ContextDataFX().build());
+  const context = new mock.ContextService(new ContextDataFx().build());
   // Resolve the real constructor type through Nest in integration tests; this
   // local double only supplies the context contract used by configurations.
   const ctx = context as unknown as ContextService;

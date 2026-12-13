@@ -1,15 +1,15 @@
 import { ContextData } from 'test/interfaces';
 import { uuidv7 } from 'uuidv7';
 
-export class ContextDataFX {
+export class ContextDataFx {
   private context: ContextData;
 
   constructor() {
     this.context = {
       idempotencyKey: uuidv7(),
-      tenantID: uuidv7(),
-      traceID: uuidv7(),
-      userID: uuidv7(),
+      tenantId: uuidv7(),
+      traceId: uuidv7(),
+      userId: uuidv7(),
     };
   }
 
@@ -18,23 +18,23 @@ export class ContextDataFX {
     return this;
   }
 
-  impersonatorID(x: string) {
-    this.context.impersonatorID = x;
+  impersonatorId(x: string) {
+    this.context.impersonatorId = x;
     return this;
   }
 
-  tenantID(x: string) {
-    this.context.tenantID = x;
+  tenantId(x: string) {
+    this.context.tenantId = x;
     return this;
   }
 
-  traceID(x: string) {
-    this.context.traceID = x;
+  traceId(x: string) {
+    this.context.traceId = x;
     return this;
   }
 
-  userID(x: string) {
-    this.context.userID = x;
+  userId(x: string) {
+    this.context.userId = x;
     return this;
   }
 

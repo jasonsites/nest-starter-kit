@@ -41,8 +41,8 @@ export function assertResponseResourceBase(params: {
   expect(meta).toHaveProperty('created_on');
   expect(meta.created_on).toBeDefined();
   expect(meta).toHaveProperty('modified_context');
-  expect(meta.modified_context).toHaveProperty('trace_id', context.traceID);
-  expect(meta.modified_context).toHaveProperty('user_id', context.userID);
+  expect(meta.modified_context).toHaveProperty('trace_id', context.traceId);
+  expect(meta.modified_context).toHaveProperty('user_id', context.userId);
   expect(meta).toHaveProperty('modified_on');
   expect(meta.modified_on).toBeDefined();
 }

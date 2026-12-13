@@ -3,7 +3,7 @@ import { Logger } from '@nestjs/common';
 import { Test, TestingModule } from '@nestjs/testing';
 import type { Request, Response } from 'express';
 import { createRequest, createResponse } from 'node-mocks-http';
-import { ContextDataFX } from 'test/fixtures';
+import { ContextDataFx } from 'test/fixtures';
 import * as mock from 'test/mocks';
 
 import { LoggerMiddleware } from './logger';
@@ -13,7 +13,7 @@ describe('middleware.logger', () => {
   let middleware: LoggerMiddleware;
   let res: Partial<Response>;
 
-  const context = new ContextDataFX().build();
+  const context = new ContextDataFx().build();
   const ctx = new mock.ContextService(context);
   const next = vi.fn();
 
@@ -38,7 +38,7 @@ describe('middleware.logger', () => {
   it('should log request and response objects', () => {
     const req = createRequest() as Request;
     middleware.use(req, <Response>res, next);
-    expect(ctx.getTraceID).toHaveBeenCalled();
+    expect(ctx.getTraceId).toHaveBeenCalled();
     expect(next).toHaveBeenCalled();
     expect(res.on).toHaveBeenCalled();
   });
@@ -70,7 +70,7 @@ describe('middleware.logger', () => {
     const spy = { log, warn, error }[level];
     expect(spy).toHaveBeenCalledWith('response', {
       http: {
-        trace_id: context.traceID,
+        trace_id: context.traceId,
         request: expect.objectContaining({ method: 'GET', path: '/books' }),
         response: { status, response_time: '12ms' },
       },

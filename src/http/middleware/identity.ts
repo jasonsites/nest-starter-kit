@@ -25,8 +25,8 @@ export class IdentityMiddleware implements NestMiddleware {
     } catch {
       throw new UnauthorizedException();
     }
-    this.context.setTenantID(identity.tenant_id);
-    this.context.setUserID(identity.sub);
+    this.context.setTenantId(identity.tenant_id);
+    this.context.setUserId(identity.sub);
 
     if (!['GET', 'HEAD', 'OPTIONS'].includes(req.method)) {
       const origin = req.get('origin');

@@ -18,7 +18,7 @@ export class BookCompiler {
 
     return {
       id: uuidv7(),
-      tenant_id: ctx.getTenantID(),
+      tenant_id: ctx.getTenantId(),
 
       title: attributes.title,
 

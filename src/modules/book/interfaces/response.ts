@@ -9,27 +9,27 @@ import {
 } from './model';
 
 // response dtos
-export const responseDTOItemSchema = z.strictObject({
+export const responseDtoItemSchema = z.strictObject({
   data: responseResourceSchema,
 });
 
-export const responseDTOCollectionSchema = z.strictObject({
+export const responseDtoCollectionSchema = z.strictObject({
   data: z.array(responseResourceSchema),
   meta: responseMetaCollectionSchema,
 });
 
 @RegisterZodDto
-export class BookDTOResponseItem extends createZodDto(responseDTOItemSchema) { }
+export class BookDtoResponseItem extends createZodDto(responseDtoItemSchema) { }
 @RegisterZodDto
-export class BookDTOResponseCollection extends createZodDto(responseDTOCollectionSchema) { }
+export class BookDtoResponseCollection extends createZodDto(responseDtoCollectionSchema) { }
 
 // response marshallers
-export function marshalItemResponse(container: BookModelItemContainer): BookDTOResponseItem {
+export function marshalItemResponse(container: BookModelItemContainer): BookDtoResponseItem {
   const { data } = container;
   return { data };
 }
 
-export function marshalCollectionResponse(container: BookModelCollectionContainer): BookDTOResponseCollection {
+export function marshalCollectionResponse(container: BookModelCollectionContainer): BookDtoResponseCollection {
   const { data, meta } = container;
   return { meta, data };
 }

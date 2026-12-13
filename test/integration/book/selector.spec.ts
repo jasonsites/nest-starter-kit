@@ -8,18 +8,18 @@ import { collectionQuerySchema } from 'src/modules/book/interfaces';
 import { providers } from 'src/modules/book/repository/providers';
 import { BookSelector } from 'src/modules/book/repository/selector/selector';
 import { PostgresClientProvider } from 'src/packages/kysely';
-import { BookRecordFX, ContextDataFX } from 'test/fixtures';
+import { BookRecordFx, ContextDataFx } from 'test/fixtures';
 import * as mock from 'test/mocks';
 import { uuidv7 } from 'uuidv7';
 
 describe('[Integration] Book selector', () => {
-  const tenantID = uuidv7();
-  const foreignTenantID = uuidv7();
-  const context = new mock.ContextService(new ContextDataFX().tenantID(tenantID).build());
+  const tenantId = uuidv7();
+  const foreignTenantId = uuidv7();
+  const context = new mock.ContextService(new ContextDataFx().tenantId(tenantId).build());
   const pool = new Pool(configuration().postgres.options.connection);
   const client = new Database({ dialect: new PostgresDialect({ pool }) });
   const ids = [uuidv7(), uuidv7(), uuidv7()].sort();
-  const foreignID = uuidv7();
+  const foreignId = uuidv7();
   let module: TestingModule;
   let selector: BookSelector;
 
@@ -30,22 +30,22 @@ describe('[Integration] Book selector', () => {
     selector = module.get(BookSelector);
     await client.insertInto('book').values([
       ...ids.map((id) => ({
-        ...new BookRecordFX().tenantID(tenantID).title('Dune').build(),
+        ...new BookRecordFx().tenantId(tenantId).title('Dune').build(),
         id, created_on: new Date('2026-01-01'), modified_on: new Date('2026-01-01'),
       })),
-      { ...new BookRecordFX().tenantID(foreignTenantID).title('Dune').build(), id: foreignID },
+      { ...new BookRecordFx().tenantId(foreignTenantId).title('Dune').build(), id: foreignId },
     ]).execute();
   });
 
   afterAll(async () => {
-    await client.deleteFrom('book').where('tenant_id', 'in', [tenantID, foreignTenantID]).execute();
+    await client.deleteFrom('book').where('tenant_id', 'in', [tenantId, foreignTenantId]).execute();
     await module?.close();
     await client.destroy();
   });
 
   it('returns entity models and never retrieves another tenant by id', async () => {
     expect((await selector.selectOne(client, { id: ids[0] }))?.record.id).toBe(ids[0]);
-    expect(await selector.selectOne(client, { id: foreignID })).toBeUndefined();
+    expect(await selector.selectOne(client, { id: foreignId })).toBeUndefined();
     expect(await selector.selectOne(client, { id: uuidv7() })).toBeUndefined();
   });
 
@@ -82,10 +82,10 @@ describe('[Integration] Book selector', () => {
     const id = uuidv7();
     const rollback = new Error('intentional selector test rollback');
     await expect(client.transaction().execute(async (trx) => {
-      await trx.insertInto('book').values({ ...new BookRecordFX().tenantID(tenantID).title('Uncommitted').build(), id }).execute();
+      await trx.insertInto('book').values({ ...new BookRecordFx().tenantId(tenantId).title('Uncommitted').build(), id }).execute();
       expect((await selector.selectOne(trx, { id }))?.record.title).toBe('Uncommitted');
       expect(await selector.selectOne(client, { id })).toBeUndefined();
-      expect(await selector.selectOne(trx, { id: foreignID })).toBeUndefined();
+      expect(await selector.selectOne(trx, { id: foreignId })).toBeUndefined();
       const query = collectionQuerySchema.parse({
         filter: { title: { eq: 'Uncommitted' }, title_length: { eq: '11' } },
       });

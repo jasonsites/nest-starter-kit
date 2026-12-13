@@ -2,19 +2,19 @@ export interface Context {
   getIdempotencyKey(): string | undefined;
   setIdempotencyKey(key: string): void;
 
-  getImpersonatorID(): string | undefined;
-  setImpersonatorID(id: string): void;
+  getImpersonatorId(): string | undefined;
+  setImpersonatorId(id: string): void;
 
-  getTenantID(): string;
-  getTenantIDUnsafe(): string | undefined;
-  setTenantID(id: string): void;
+  getTenantId(): string;
+  getTenantIdUnsafe(): string | undefined;
+  setTenantId(id: string): void;
 
-  getTraceID(): string | undefined;
-  setTraceID(id: string): void;
+  getTraceId(): string | undefined;
+  setTraceId(id: string): void;
 
-  getUserID(): string;
-  getUserIDUnsafe(): string | undefined;
-  setUserID(id: string): void;
+  getUserId(): string;
+  getUserIdUnsafe(): string | undefined;
+  setUserId(id: string): void;
 
   getAuditContext(): AuditContext;
 }

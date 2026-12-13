@@ -18,11 +18,11 @@ describe('structured context logger', () => {
         const tenant_id = uuidv7();
         const user_id = uuidv7();
         const trace_id = uuidv7();
-        context.setTraceID(trace_id);
-        context.setTenantID(tenant_id);
-        context.setUserID(user_id);
+        context.setTraceId(trace_id);
+        context.setTenantId(tenant_id);
+        context.setUserId(user_id);
         context.setIdempotencyKey('private-retry-key');
-        if (impersonator_id) context.setImpersonatorID(impersonator_id);
+        if (impersonator_id) context.setImpersonatorId(impersonator_id);
         await new Promise(resolve => setImmediate(resolve));
         logger.info('request', { tags: ['http', 'test'] });
         expect(info).toHaveBeenLastCalledWith('request', {

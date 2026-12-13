@@ -5,7 +5,7 @@ import {
   modelItemContainerSchema,
 } from 'src/modules/book/interfaces';
 import { assertModel, assertModelContainer } from 'test/assertions/book/marshaller';
-import { BookEntityModelFX } from 'test/fixtures';
+import { BookEntityModelFx } from 'test/fixtures';
 
 import { BookContainerMarshaller } from './container';
 import { BookModelMarshaller } from './model';
@@ -21,7 +21,7 @@ describe('BookContainerMarshaller', () => {
   afterAll(async () => { await tm?.close(); });
 
   it('marshals an item directly, without an array or container metadata', () => {
-    const entityModel = new BookEntityModelFX().build();
+    const entityModel = new BookEntityModelFx().build();
     const actual = marshaller.marshalItem({ entityModel });
     expect(modelItemContainerSchema.parse(actual)).toEqual(actual);
     expect(Object.keys(actual)).toEqual(['data']);
@@ -29,7 +29,7 @@ describe('BookContainerMarshaller', () => {
   });
 
   it.each([0, 1, 3])('marshals %i models with page and sort metadata but no filters', (length) => {
-    const entityModels = Array.from({ length }, () => new BookEntityModelFX().build());
+    const entityModels = Array.from({ length }, () => new BookEntityModelFx().build());
     const query = collectionQuerySchema.parse({
       filter: { title_length: { gte: '1' } },
       page: { limit: '10', offset: '5' },

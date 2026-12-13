@@ -22,7 +22,7 @@ export class BookSelector {
 
   async selectOne(client: Database | Transaction<DB>, { id }: { id: string }): Promise<BookEntityModel | undefined> {
     const record = await client.selectFrom('book')
-      .where('book.tenant_id', '=', this.context.getTenantID())
+      .where('book.tenant_id', '=', this.context.getTenantId())
       .where('book.status', '=', 'active')
       .where('book.id', '=', id)
       .selectAll('book').executeTakeFirst();
@@ -37,7 +37,7 @@ export class BookSelector {
     const filterManager = this.filterManagerConstructor(filter);
     // Apply tenant and filter predicates once, before deriving rows and count.
     const matching = filterManager.applyFilters(client.selectFrom('book')
-      .where('book.tenant_id', '=', this.context.getTenantID())
+      .where('book.tenant_id', '=', this.context.getTenantId())
       .where('book.status', '=', 'active'));
     let dataQuery = matching.selectAll('book');
     for (const entry of sort) {

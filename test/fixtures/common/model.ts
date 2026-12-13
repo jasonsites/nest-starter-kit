@@ -6,7 +6,7 @@ import { uuidv7 } from 'uuidv7';
 
 import { chance } from '../chance';
 
-export class MetaFieldsFX {
+export class MetaFieldsFx {
   protected meta: Selectable<EntityMetaFields>;
 
   constructor() {
@@ -49,7 +49,7 @@ export class MetaFieldsFX {
   }
 }
 
-export class ResponseQueryListPartialFX {
+export class ResponseQueryListPartialFx {
   private query: ResponseQueryListPartial;
 
   constructor() {

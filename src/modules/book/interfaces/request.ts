@@ -17,7 +17,7 @@ export type BookQueryCollectionInput = z.input<typeof collectionQuerySchema>;
 export type BookQueryCollectionNormalized = z.infer<typeof collectionQuerySchema>;
 
 @RegisterZodDto
-export class BookDTOQueryCollection extends createZodDto(collectionQuerySchema) { }
+export class BookDtoQueryCollection extends createZodDto(collectionQuerySchema) { }
 
 // request attributes
 export const requestAttributesCreateSchema = z.strictObject({
@@ -45,15 +45,15 @@ export type BookResourceCreate = z.infer<typeof requestResourceCreateSchema>;
 export type BookResourcePatch = z.infer<typeof requestResourcePatchSchema>;
 
 // request dtos
-export const requestDTOCreateSchema = z.strictObject({
+export const requestDtoCreateSchema = z.strictObject({
   data: requestResourceCreateSchema,
 });
 
-export const requestDTOPatchSchema = z.strictObject({
+export const requestDtoPatchSchema = z.strictObject({
   data: requestResourcePatchSchema,
 });
 
 @RegisterZodDto
-export class BookDTORequestCreate extends createZodDto(requestDTOCreateSchema) { }
+export class BookDtoRequestCreate extends createZodDto(requestDtoCreateSchema) { }
 @RegisterZodDto
-export class BookDTORequestPatch extends createZodDto(requestDTOPatchSchema) { }
+export class BookDtoRequestPatch extends createZodDto(requestDtoPatchSchema) { }

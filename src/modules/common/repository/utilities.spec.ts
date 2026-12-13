@@ -1,6 +1,6 @@
 import chance from 'test/fixtures';
 
-import { appendSortConditions, interpolateSQL } from './utilities';
+import { appendSortConditions, interpolateSql } from './utilities';
 import { SortEntry } from '../models';
 
 describe('common repository utilities', () => {
@@ -28,14 +28,14 @@ describe('common repository utilities', () => {
     });
   });
 
-  describe('#interpolateSQL', () => {
+  describe('#interpolateSql', () => {
     it('should interpolate a simple SQL statement', () => {
       const id = chance.guid();
       const compiled = {
         sql: 'SELECT * FROM table WHERE id = $1;',
         parameters: [id],
       };
-      const actual = interpolateSQL(compiled);
+      const actual = interpolateSql(compiled);
       expect(actual).toBe(`SELECT * FROM table WHERE id = '${id}';`);
     });
 
@@ -49,7 +49,7 @@ describe('common repository utilities', () => {
         sql: 'one = $1 two = $2 three = $3 four = $4 five = $5',
         parameters: [str, num, bool, date, uuid],
       };
-      const actual = interpolateSQL(compiled);
+      const actual = interpolateSql(compiled);
       expect(actual).toBe(`one = '${str}' two = ${num} three = ${bool} four = '${date}' five = '${uuid}';`);
     });
 
@@ -63,7 +63,7 @@ describe('common repository utilities', () => {
         sql: 'SELECT count(*) AS "count" FROM "tableA" AS "a" INNER JOIN "tableB" AS "b" ON "b"."id" = "a"."field3" WHERE "a"."field2" = $1 AND "a"."field4" = $2 AND "b"."field2" = $3 AND "b"."field4" = $4 AND "b"."field1" = $5',
         parameters: [one, two, three, four, five],
       };
-      const actual = interpolateSQL(compiled);
+      const actual = interpolateSql(compiled);
       expect(actual).toBe(`SELECT count(*) AS count FROM tableA AS a INNER JOIN tableB AS b ON b.id = a.field3 WHERE a.field2 = '${one}' AND a.field4 = '${two}' AND b.field2 = '${three}' AND b.field4 = '${four}' AND b.field1 = '${five}';`);
     });
 
@@ -72,7 +72,7 @@ describe('common repository utilities', () => {
         sql: 'one = $1 two = $2 three = $3 four = $4',
         parameters: [],
       };
-      const actual = interpolateSQL(compiled);
+      const actual = interpolateSql(compiled);
       expect(actual).toBe('one = undefined two = undefined three = undefined four = undefined;');
     });
   });

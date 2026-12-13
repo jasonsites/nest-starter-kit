@@ -4,17 +4,17 @@ import { RequestValidator } from 'src/http/pipes/validator.request';
 import { ApiQueryDto } from 'src/openapi/query';
 
 import {
-  BookDTOQueryCollection,
-  BookDTORequestCreate,
-  BookDTORequestPatch,
-  BookDTOResponseCollection,
-  BookDTOResponseItem,
+  BookDtoQueryCollection,
+  BookDtoRequestCreate,
+  BookDtoRequestPatch,
+  BookDtoResponseCollection,
+  BookDtoResponseItem,
   type BookQueryCollectionNormalized,
   collectionQuerySchema,
   marshalCollectionResponse,
   marshalItemResponse,
-  requestDTOCreateSchema,
-  requestDTOPatchSchema,
+  requestDtoCreateSchema,
+  requestDtoPatchSchema,
 } from './interfaces';
 import { BookService } from './service';
 
@@ -25,10 +25,10 @@ export class BookController {
 
   @Post()
   @ApiOperation({ summary: 'Create Book' })
-  @ApiCreatedResponse({ description: 'Book Create', type: BookDTOResponseItem })
+  @ApiCreatedResponse({ description: 'Book Create', type: BookDtoResponseItem })
   async create(
-    @Body(new RequestValidator(requestDTOCreateSchema)) dto: BookDTORequestCreate,
-  ): Promise<BookDTOResponseItem> {
+    @Body(new RequestValidator(requestDtoCreateSchema)) dto: BookDtoRequestCreate,
+  ): Promise<BookDtoResponseItem> {
     const container = await this.service.create(dto);
     return marshalItemResponse(container);
   }
@@ -49,32 +49,32 @@ export class BookController {
       + 'Filter by character count with filter[title_length][gte]=4. '
       + 'Use each sort field once, in priority order: sort[0][created_on]=asc&sort[1][modified_on]=desc.',
   })
-  @ApiQueryDto(BookDTOQueryCollection)
-  @ApiOkResponse({ description: 'Book List', type: BookDTOResponseCollection })
+  @ApiQueryDto(BookDtoQueryCollection)
+  @ApiOkResponse({ description: 'Book List', type: BookDtoResponseCollection })
   async list(
     @Query(new RequestValidator(collectionQuerySchema)) query: BookQueryCollectionNormalized,
-  ): Promise<BookDTOResponseCollection> {
+  ): Promise<BookDtoResponseCollection> {
     const container = await this.service.list(query);
     return marshalCollectionResponse(container);
   }
 
   @Get(':id')
   @ApiOperation({ summary: 'Retrieve Book detail' })
-  @ApiOkResponse({ description: 'Book Detail', type: BookDTOResponseItem })
+  @ApiOkResponse({ description: 'Book Detail', type: BookDtoResponseItem })
   async detail(
     @Param('id', ParseUUIDPipe) id: string,
-  ): Promise<BookDTOResponseItem> {
+  ): Promise<BookDtoResponseItem> {
     const container = await this.service.detail(id);
     return marshalItemResponse(container);
   }
 
   @Patch(':id')
   @ApiOperation({ summary: 'Update Book' })
-  @ApiOkResponse({ description: 'Book Update', type: BookDTOResponseItem })
+  @ApiOkResponse({ description: 'Book Update', type: BookDtoResponseItem })
   async update(
-    @Body(new RequestValidator(requestDTOPatchSchema)) dto: BookDTORequestPatch,
+    @Body(new RequestValidator(requestDtoPatchSchema)) dto: BookDtoRequestPatch,
     @Param('id', ParseUUIDPipe) id: string,
-  ): Promise<BookDTOResponseItem> {
+  ): Promise<BookDtoResponseItem> {
     const container = await this.service.update(dto, id);
     return marshalItemResponse(container);
   }

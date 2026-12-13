@@ -9,7 +9,7 @@ import helmet from 'helmet';
 import qs from 'qs';
 import { IdentityMiddleware, LoggerMiddleware, ObservabilityMiddleware } from 'src/http/middleware';
 import { AppModule } from 'src/modules/app/app.module';
-import { OpenAPIService } from 'src/openapi/service';
+import { OpenApiService } from 'src/openapi/service';
 import { ClsService } from 'src/packages/context';
 
 export function configureServer(app: NestExpressApplication): void {
@@ -38,7 +38,7 @@ export async function server(): Promise<void> {
     configureServer(app);
     const logger = app.get(ContextLogger);
     const { port } = app.get(ConfigService).get('api');
-    new OpenAPIService(app).buildDocument().serveDocument();
+    new OpenApiService(app).buildDocument().serveDocument();
     await app.listen(port);
     logger.log(`application listening on port ${port}`, server.name);
   } catch (error) {

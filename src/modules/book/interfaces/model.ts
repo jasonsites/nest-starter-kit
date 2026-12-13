@@ -20,7 +20,7 @@ export type BookMeta = z.infer<typeof modelMetaSchema>;
 
 // model attributes
 export const modelAttributesSchema = z.strictObject({
-  tenant_id: common.attribute.tenantIDSchema,
+  tenant_id: common.attribute.tenantIdSchema,
   title: attribute.titleSchema,
 });
 

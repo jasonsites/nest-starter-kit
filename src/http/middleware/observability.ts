@@ -11,9 +11,9 @@ export class ObservabilityMiddleware implements NestMiddleware {
   constructor(private readonly context: ContextService) { }
 
   use(req: Request, res: Response, next: NextFunction) {
-    const traceID = z.guid().safeParse(req.get(HEADER.requestID)).data ?? uuidv7();
-    this.context.setTraceID(traceID);
-    res.set(HEADER.requestID, traceID);
+    const traceId = z.guid().safeParse(req.get(HEADER.requestId)).data ?? uuidv7();
+    this.context.setTraceId(traceId);
+    res.set(HEADER.requestId, traceId);
     const key = req.get('idempotency-key');
     if (key) this.context.setIdempotencyKey(key);
 

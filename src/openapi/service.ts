@@ -6,7 +6,7 @@ import { SESSION_COOKIE } from 'src/http/constants';
 import { composeZodDtoComponents } from './application';
 import { requestInterceptor } from './query';
 
-type OpenAPIConfiguration = {
+type OpenApiConfiguration = {
   description: string;
   path: string;
   server?: string;
@@ -14,8 +14,8 @@ type OpenAPIConfiguration = {
   version: string;
 };
 
-export class OpenAPIService {
-  private readonly config: OpenAPIConfiguration;
+export class OpenApiService {
+  private readonly config: OpenApiConfiguration;
   private document: OpenAPIObject;
 
   constructor(private readonly app: INestApplication) {

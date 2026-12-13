@@ -9,8 +9,8 @@ export function flatten(arr: any[]): any[] {
     : curr), []);
 }
 
-export function idMismatchMessage(pathID: string, resourceID: string): string {
-  return `Resource ID '${resourceID}' and URL path ID '${pathID}' must match`;
+export function idMismatchMessage(pathId: string, resourceId: string): string {
+  return `Resource ID '${resourceId}' and URL path ID '${pathId}' must match`;
 }
 
 export function notFoundMessage(id: string): string {

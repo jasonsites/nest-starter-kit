@@ -13,7 +13,7 @@ export class LoggerMiddleware implements NestMiddleware {
   use(req: Request, res: Response, next: NextFunction) {
     const { ip, method } = req;
     const path = req.originalUrl.split('?')[0];
-    const trace_id = this.context.getTraceID();
+    const trace_id = this.context.getTraceId();
     // Never record credentials, headers, query strings or request bodies.
     const request = { method, path, ip };
 
