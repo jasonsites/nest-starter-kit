@@ -1,3 +1,11 @@
+# Artifacts
+.artifacts/
+.references/
+
+# AI
+.opencode/
+.pi/
+
 # Created by https://www.toptal.com/developers/gitignore/api/node,macos,linux,windows,visualstudiocode,vim,intellij+all
 # Edit at https://www.toptal.com/developers/gitignore?templates=node,macos,linux,windows,visualstudiocode,vim,intellij+all
 
