@@ -1,7 +1,7 @@
 import { ContextService } from 'src/packages/context';
 import { Test, TestingModule } from '@nestjs/testing';
 import { assertCompileInsert, assertCompileUpdate } from 'test/assertions/book/compiler';
-import { BookDTORequestCreateFX, BookDTORequestPatchFX, ContextDataFX } from 'test/fixtures';
+import { BookDtoRequestCreateFx, BookDtoRequestPatchFx, ContextDataFx } from 'test/fixtures';
 import * as mock from 'test/mocks';
 
 import { BookCompiler } from './compiler';
@@ -10,7 +10,7 @@ describe('book.compiler', () => {
   let tm: TestingModule;
   let compiler: BookCompiler;
 
-  const context = new ContextDataFX().build();
+  const context = new ContextDataFx().build();
   const ctx = new mock.ContextService(context);
 
   beforeAll(async () => {
@@ -26,14 +26,14 @@ describe('book.compiler', () => {
   });
 
   it('should compile a book db insert model', async () => {
-    const dto = new BookDTORequestCreateFX().build();
+    const dto = new BookDtoRequestCreateFx().build();
     const { data: resource } = dto;
     const actual = await compiler.compileInsert({ resource });
     assertCompileInsert({ actual, expected: { context, dto } });
   });
 
   it('should compile a book db update model', async () => {
-    const dto = new BookDTORequestPatchFX().build();
+    const dto = new BookDtoRequestPatchFx().build();
     const { data: resource } = dto;
     const actual = await compiler.compileUpdate({ resource });
     assertCompileUpdate({ actual, expected: { context, dto } });

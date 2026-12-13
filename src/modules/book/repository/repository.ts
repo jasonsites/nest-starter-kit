@@ -6,8 +6,8 @@ import { PostgresClientProvider } from 'src/packages/kysely';
 
 import { BookCompiler } from './compiler';
 import {
-  BookDTORequestCreate,
-  BookDTORequestPatch,
+  BookDtoRequestCreate,
+  BookDtoRequestPatch,
   BookModelCollectionContainer,
   BookModelItemContainer,
   BookQueryCollectionNormalized,
@@ -27,7 +27,7 @@ export class BookRepository {
     @Inject(PostgresClientProvider) private readonly client: Database,
   ) { }
 
-  async create(dto: BookDTORequestCreate): Promise<BookModelItemContainer> {
+  async create(dto: BookDtoRequestCreate): Promise<BookModelItemContainer> {
     const { data: resource } = dto;
 
     const insert = await this.compiler.compileInsert({ resource });
@@ -42,12 +42,12 @@ export class BookRepository {
   }
 
   async delete(id: string): Promise<void> {
-    const tenantID = this.context.getTenantID();
+    const tenantId = this.context.getTenantId();
 
     const [{ numDeletedRows: count }] = await this.client
       .deleteFrom('book')
       .where('id', '=', id)
-      .where('tenant_id', '=', tenantID)
+      .where('tenant_id', '=', tenantId)
       .where('status', '=', 'active')
       .execute();
 
@@ -74,12 +74,12 @@ export class BookRepository {
     });
   }
 
-  async update(dto: BookDTORequestPatch, id: string): Promise<BookModelItemContainer> {
+  async update(dto: BookDtoRequestPatch, id: string): Promise<BookModelItemContainer> {
     const { data: resource } = dto;
 
     if (resource.id !== id) throw new BadRequestException(idMismatchMessage(id, resource.id));
 
-    const tenantID = this.context.getTenantID();
+    const tenantId = this.context.getTenantId();
     const update = await this.compiler.compileUpdate({ resource });
 
     const entityModel = await this.client.transaction().execute(async (trx) => {
@@ -87,7 +87,7 @@ export class BookRepository {
         .updateTable('book')
         .set(update)
         .where('id', '=', id)
-        .where('tenant_id', '=', tenantID)
+        .where('tenant_id', '=', tenantId)
         .where('status', '=', 'active')
         .returningAll()
         .execute();

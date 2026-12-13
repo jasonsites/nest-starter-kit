@@ -2,7 +2,7 @@ import { ContextService } from 'src/packages/context';
 import { Test, TestingModule } from '@nestjs/testing';
 import type { Request, Response } from 'express';
 import { createRequest, createResponse } from 'node-mocks-http';
-import { ContextDataFX } from 'test/fixtures';
+import { ContextDataFx } from 'test/fixtures';
 import * as mock from 'test/mocks';
 import { uuidv7 } from 'uuidv7';
 
@@ -13,7 +13,7 @@ describe('middleware.observability', () => {
   let middleware: ObservabilityMiddleware;
   let res: Partial<Response>;
 
-  const context = new ContextDataFX().build();
+  const context = new ContextDataFx().build();
   const ctx = new mock.ContextService(context);
   const next = vi.fn();
 
@@ -35,17 +35,17 @@ describe('middleware.observability', () => {
       const req = createRequest() as Request;
 
       middleware.use(req, <Response>res, next);
-      expect(ctx.setTraceID).toHaveBeenCalledTimes(1);
+      expect(ctx.setTraceId).toHaveBeenCalledTimes(1);
       expect(next).toHaveBeenCalled();
     });
 
     it('should set context with given request ID', () => {
       const req = createRequest() as Request;
-      const traceID = uuidv7();
-      req.headers[HEADER.requestID] = traceID;
+      const traceId = uuidv7();
+      req.headers[HEADER.requestId] = traceId;
 
       middleware.use(req, <Response>res, next);
-      expect(ctx.setTraceID).toHaveBeenCalledWith(traceID);
+      expect(ctx.setTraceId).toHaveBeenCalledWith(traceId);
       expect(next).toHaveBeenCalled();
     });
   });

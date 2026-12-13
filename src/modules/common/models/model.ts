@@ -31,7 +31,7 @@ function metaCollection() {
     examples: [new Date().toISOString()],
   });
 
-  const impersonatorIDSchema = z.string().optional();
+  const impersonatorIdSchema = z.string().optional();
 
   const modifiedOnSchema = z.string().meta({
     description: 'Modified ISO datetime string',
@@ -43,31 +43,31 @@ function metaCollection() {
     examples: ['active'],
   });
 
-  const traceIDSchema = z.guid().meta({
+  const traceIdSchema = z.guid().meta({
     description: 'Trace ID',
     examples: [uuidv7()],
   });
 
-  const userIDSchema = z.guid().meta({
+  const userIdSchema = z.guid().meta({
     description: 'User ID',
     examples: [uuidv7()],
   });
 
   const createdContextPartialSchema = z.strictObject({
-    user_id: userIDSchema,
+    user_id: userIdSchema,
   }).meta({ description: 'Created context' });
 
   const createdContextSchema = createdContextPartialSchema.extend({
-    impersonator_id: impersonatorIDSchema.optional(),
+    impersonator_id: impersonatorIdSchema.optional(),
   }).meta({ description: 'Created context' });
 
   const modifiedContextPartialSchema = z.strictObject({
-    trace_id: traceIDSchema,
-    user_id: userIDSchema,
+    trace_id: traceIdSchema,
+    user_id: userIdSchema,
   }).meta({ description: 'Modified context' });
 
   const modifiedContextSchema = modifiedContextPartialSchema.extend({
-    impersonator_id: impersonatorIDSchema.optional(),
+    impersonator_id: impersonatorIdSchema.optional(),
   }).meta({ description: 'Modified context' });
 
   const auditSchema = z.strictObject({
@@ -91,13 +91,13 @@ function metaCollection() {
     createdContextPartialSchema,
     createdContextSchema,
     createdOnSchema,
-    impersonatorIDSchema,
+    impersonatorIdSchema,
     modifiedContextPartialSchema,
     modifiedContextSchema,
     modifiedOnSchema,
     statusOnlySchema,
     statusSchema,
-    traceIDSchema,
-    userIDSchema,
+    traceIdSchema,
+    userIdSchema,
   };
 }

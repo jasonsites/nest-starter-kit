@@ -1,8 +1,8 @@
 import {
-  BookDTORequestCreate,
-  BookDTORequestPatch,
-  responseDTOCollectionSchema,
-  responseDTOItemSchema,
+  BookDtoRequestCreate,
+  BookDtoRequestPatch,
+  responseDtoCollectionSchema,
+  responseDtoItemSchema,
 } from 'src/modules/book/interfaces';
 import { BookEntityModel } from 'src/modules/book/repository';
 import { ResponseQueryListPartial } from 'src/modules/common';
@@ -13,17 +13,17 @@ import { assertDetailResponseBase, assertResponseQueryListPartial } from '../com
 
 export function assertResponseCreate(params: {
   actual: any;
-  expected: { context: ContextData; dto: BookDTORequestCreate; };
+  expected: { context: ContextData; dto: BookDtoRequestCreate; };
 }) {
   const { actual, expected } = params;
   const { context, dto } = expected;
-  responseDTOItemSchema.parse(actual);
+  responseDtoItemSchema.parse(actual);
 
   assertDetailResponseBase({ actual, expected: { context, type: 'domain_book' } });
   const { id, meta, attributes } = actual.data;
   expect(id).toBeDefined();
-  expect(meta.created_context.user_id).toBe(context.userID);
-  expect(attributes).toHaveProperty('tenant_id', context.tenantID);
+  expect(meta.created_context.user_id).toBe(context.userId);
+  expect(attributes).toHaveProperty('tenant_id', context.tenantId);
   expect(attributes).toHaveProperty('title', dto.data.attributes.title);
 }
 
@@ -32,7 +32,7 @@ export function assertResponseDetail(params: {
   expected: { model: BookEntityModel },
 }) {
   const { actual, expected } = params;
-  responseDTOItemSchema.parse(actual);
+  responseDtoItemSchema.parse(actual);
   expect(actual).toHaveProperty('data');
   assertModel({ actual: actual.data, expected });
 }
@@ -42,7 +42,7 @@ export function assertResponseList(params: {
   expected: { listResponseMeta: ResponseQueryListPartial, models: BookEntityModel[] },
 }) {
   const { actual, expected: { listResponseMeta, models } } = params;
-  responseDTOCollectionSchema.parse(actual);
+  responseDtoCollectionSchema.parse(actual);
 
   expect(actual).toHaveProperty('meta');
   assertResponseQueryListPartial({ actual: actual.meta, expected: { query: listResponseMeta } });
@@ -58,13 +58,13 @@ export function assertResponseUpdate(params: {
   actual: any;
   expected: {
     context: ContextData;
-    dto: BookDTORequestCreate | BookDTORequestPatch;
+    dto: BookDtoRequestCreate | BookDtoRequestPatch;
     model: BookEntityModel;
   };
 }) {
   const { actual, expected } = params;
   const { context, dto, model } = expected;
-  responseDTOItemSchema.parse(actual);
+  responseDtoItemSchema.parse(actual);
 
   assertDetailResponseBase({ actual, expected: { context, type: 'domain_book' } });
   const { id, meta, attributes } = actual.data;

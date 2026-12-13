@@ -3,7 +3,7 @@ import { Database } from 'src/database';
 import { BookEntityModel } from 'src/modules/book/repository';
 import request from 'supertest';
 import { assertResponseDetail } from 'test/assertions/book/response';
-import { BookRecordFX } from 'test/fixtures';
+import { BookRecordFx } from 'test/fixtures';
 import { TestHarness } from 'test/harness/harness';
 import { uuidv7 } from 'uuidv7';
 
@@ -11,10 +11,10 @@ describe('[Integration] book detail', () => {
   let app: INestApplication;
   let client: Database;
   let model: BookEntityModel;
-  let resourceID: string;
+  let resourceId: string;
 
   const harness = new TestHarness();
-  const { headers, context: { tenantID } } = harness;
+  const { headers, context: { tenantId } } = harness;
 
   beforeAll(async () => {
     await harness.initialize();
@@ -23,11 +23,11 @@ describe('[Integration] book detail', () => {
 
     const record = await client
       .insertInto('book')
-      .values(new BookRecordFX().tenantID(tenantID).build())
+      .values(new BookRecordFx().tenantId(tenantId).build())
       .returningAll()
       .executeTakeFirstOrThrow();
 
-    resourceID = record.id;
+    resourceId = record.id;
 
     model = { record };
   });
@@ -51,14 +51,14 @@ describe('[Integration] book detail', () => {
     });
 
     return request(app.getHttpServer())
-      .get(`/domain/books/${resourceID}`)
+      .get(`/domain/books/${resourceId}`)
       .set(headers)
       .expect(HttpStatus.INTERNAL_SERVER_ERROR);
   });
 
   it('[GET] book detail succeeds', () => {
     return request(app.getHttpServer())
-      .get(`/domain/books/${resourceID}`)
+      .get(`/domain/books/${resourceId}`)
       .set(headers)
       .expect(HttpStatus.OK)
       .expect(({ body: actual }) => assertResponseDetail({ actual, expected: { model } }));

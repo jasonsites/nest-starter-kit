@@ -47,17 +47,17 @@ export class ContextLoggerService implements ContextLogger {
   private composeContextData(data?: LogData): LogDataContext | undefined {
     const logDataContext: LogDataContext = {};
 
-    const traceID = this.context.getTraceID() || data?.trace_id;
-    if (traceID) logDataContext.trace_id = traceID;
+    const traceId = this.context.getTraceId() || data?.trace_id;
+    if (traceId) logDataContext.trace_id = traceId;
 
-    const tenantID = this.context.getTenantIDUnsafe();
-    if (tenantID) logDataContext.tenant_id = tenantID;
+    const tenantId = this.context.getTenantIdUnsafe();
+    if (tenantId) logDataContext.tenant_id = tenantId;
 
-    const userID = this.context.getUserIDUnsafe();
-    if (userID) logDataContext.user_id = userID;
+    const userId = this.context.getUserIdUnsafe();
+    if (userId) logDataContext.user_id = userId;
 
-    const impersonatorID = this.context.getImpersonatorID();
-    if (impersonatorID) logDataContext.impersonator_id = impersonatorID;
+    const impersonatorId = this.context.getImpersonatorId();
+    if (impersonatorId) logDataContext.impersonator_id = impersonatorId;
 
     if (Object.keys(logDataContext).length > 0) return logDataContext;
 

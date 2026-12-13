@@ -5,11 +5,11 @@ import { NestExpressApplication } from '@nestjs/platform-express';
 import { Test, TestingModule } from '@nestjs/testing';
 import { Database } from 'src/database';
 import { HEADER } from 'src/http/constants';
-import { OpenAPIService } from 'src/openapi/service';
+import { OpenApiService } from 'src/openapi/service';
 import { AppModule } from 'src/modules/app/app.module';
 import { PostgresClientProvider } from 'src/packages/kysely';
 import { configureServer } from 'src/runtime/server';
-import { ContextDataFX } from 'test/fixtures';
+import { ContextDataFx } from 'test/fixtures';
 import { ContextData } from 'test/interfaces';
 import * as mock from 'test/mocks';
 import { uuidv7 } from 'uuidv7';
@@ -21,7 +21,7 @@ interface HarnessOptions {
 
 /** Real HTTP/CLS/database paths; only shutdown hooks are doubled. */
 export class TestHarness {
-  readonly context: ContextData & { tenantID: string; userID: string; traceID: string };
+  readonly context: ContextData & { tenantId: string; userId: string; traceId: string };
   readonly headers: Record<string, string>;
   readonly shutdownService = new mock.ShutdownService();
   private module?: TestingModule;
@@ -30,22 +30,22 @@ export class TestHarness {
 
   constructor(private readonly options: HarnessOptions = {}) {
     this.context = {
-      ...new ContextDataFX().build(),
+      ...new ContextDataFx().build(),
       ...options.context,
-      tenantID: options.context?.tenantID ?? uuidv7(),
-      userID: options.context?.userID ?? uuidv7(),
-      traceID: options.context?.traceID ?? uuidv7(),
+      tenantId: options.context?.tenantId ?? uuidv7(),
+      userId: options.context?.userId ?? uuidv7(),
+      traceId: options.context?.traceId ?? uuidv7(),
     };
     this.headers = this.headersFor(this.context);
   }
 
   headersFor(context: ContextData): Record<string, string> {
-    const token = new JwtService().sign({ tenant_id: context.tenantID, sub: context.userID }, {
+    const token = new JwtService().sign({ tenant_id: context.tenantId, sub: context.userId }, {
       secret: process.env.SESSION_SECRET, algorithm: 'HS256', issuer: 'nsk', audience: 'nsk-api', expiresIn: '5m',
     });
     return {
       cookie: `nsk_session=${token}`,
-      [HEADER.requestID]: context.traceID ?? uuidv7(),
+      [HEADER.requestId]: context.traceId ?? uuidv7(),
     };
   }
 
@@ -72,7 +72,7 @@ export class TestHarness {
       this.database = this.app.get(PostgresClientProvider);
       // Share parsing, prefix and versioning with production; do not launch a listener.
       configureServer(this.app);
-      new OpenAPIService(this.app).buildDocument().serveDocument();
+      new OpenApiService(this.app).buildDocument().serveDocument();
       await this.app.init();
     } catch (error) {
       await this.shutdown();

@@ -5,7 +5,7 @@ import { BookEntityModel } from 'src/modules/book/repository';
 import { ResponseQueryListPartial, SortQuery } from 'src/modules/common';
 import request from 'supertest';
 import { assertResponseList } from 'test/assertions/book/response';
-import { BookRecordFX } from 'test/fixtures';
+import { BookRecordFx } from 'test/fixtures';
 import { TestHarness } from 'test/harness/harness';
 
 import { responseQueryListPartial } from '../common/meta.query';
@@ -17,7 +17,7 @@ describe('[Integration] book list', () => {
   let models: BookEntityModel[];
 
   const harness = new TestHarness();
-  const { headers, context: { tenantID } } = harness;
+  const { headers, context: { tenantId } } = harness;
 
   beforeAll(async () => {
     await harness.initialize();
@@ -29,7 +29,7 @@ describe('[Integration] book list', () => {
         Array.from({ length: 3 }, async (_, index) => {
           const record = await trx
             .insertInto('book')
-            .values(new BookRecordFX().tenantID(tenantID)
+            .values(new BookRecordFx().tenantId(tenantId)
               .title(index < 2 ? `SK07 ${index}` : 'Other book')
               .createdOn(new Date(`2026-01-0${index + 1}T00:00:00Z`))
               .modifiedOn(new Date(`2026-02-0${index === 0 ? 1 : 2}T00:00:00Z`)).build())
@@ -40,7 +40,7 @@ describe('[Integration] book list', () => {
         }));
     });
     // A matching foreign-tenant row must affect neither records nor total.
-    await client.insertInto('book').values(new BookRecordFX().title('SK07 foreign').build()).execute();
+    await client.insertInto('book').values(new BookRecordFx().title('SK07 foreign').build()).execute();
 
     listResponseMeta = responseQueryListPartial({ models });
   });
@@ -166,8 +166,8 @@ describe('[Integration] book list', () => {
       .get('/domain/books?sort[0][modified_on]=asc&sort[0][created_on]=desc')
       .set(headers)
       .expect(200).expect(({ body }) => {
-        const expectedIDs = [models[2], models[1], models[0]].map(({ record }) => record.id);
-        expect(body.data.map(({ id }: { id: string }) => id)).toEqual(expectedIDs);
+        const expectedIds = [models[2], models[1], models[0]].map(({ record }) => record.id);
+        expect(body.data.map(({ id }: { id: string }) => id)).toEqual(expectedIds);
         expect(body.meta.sort).toEqual([{ modified_on: 'asc', created_on: 'desc' }]);
         expect(Object.keys(body.meta.sort[0])).toEqual(['created_on', 'modified_on']);
       });
@@ -178,8 +178,8 @@ describe('[Integration] book list', () => {
       .get('/domain/books?sort[0][modified_on]=desc&sort[1][created_on]=asc')
       .set(headers)
       .expect(200).expect(({ body }) => {
-        const expectedIDs = [models[1], models[2], models[0]].map(({ record }) => record.id);
-        expect(body.data.map(({ id }: { id: string }) => id)).toEqual(expectedIDs);
+        const expectedIds = [models[1], models[2], models[0]].map(({ record }) => record.id);
+        expect(body.data.map(({ id }: { id: string }) => id)).toEqual(expectedIds);
         expect(body.meta.sort).toEqual([{ modified_on: 'desc' }, { created_on: 'asc' }]);
       });
   });

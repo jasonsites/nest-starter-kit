@@ -13,7 +13,7 @@ export type StatusUpdate = {
 
 export function compileActivate(ctx: Context): StatusUpdate {
   return {
-    modified_context: { user_id: ctx.getUserID(), trace_id: ctx.getTraceID() },
+    modified_context: { user_id: ctx.getUserId(), trace_id: ctx.getTraceId() },
     modified_on: sql`now()` as unknown as string,
     status: sql.val('active'),
   };
@@ -21,7 +21,7 @@ export function compileActivate(ctx: Context): StatusUpdate {
 
 export function compileSoftDelete(ctx: Context): StatusUpdate {
   return {
-    modified_context: { user_id: ctx.getUserID(), trace_id: ctx.getTraceID() },
+    modified_context: { user_id: ctx.getUserId(), trace_id: ctx.getTraceId() },
     modified_on: sql`now()` as unknown as string,
     status: sql.val('deleted'),
   };

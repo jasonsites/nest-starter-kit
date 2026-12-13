@@ -8,24 +8,24 @@ export function assertCompileInsertAudit(params: {
   const { context } = expected;
 
   expect(actual.created_context).toEqual({
-    user_id: context.userID,
+    user_id: context.userId,
   });
   expect(actual.created_on).toBeUndefined();
   expect(actual.modified_context).toEqual({
-    trace_id: context.traceID,
-    user_id: context.userID,
+    trace_id: context.traceId,
+    user_id: context.userId,
   });
   expect(actual.modified_on).toBeUndefined();
 }
 
-export function assertCompileInsertIDs(params: {
+export function assertCompileInsertIds(params: {
   actual: any;
   expected: { context: ContextData };
 }) {
   const { actual, expected } = params;
 
   expect(actual.id).toBeDefined();
-  expect(actual.tenant_id).toBe(expected.context.tenantID);
+  expect(actual.tenant_id).toBe(expected.context.tenantId);
 }
 
 export function assertCompileUpdateAudit(params: {
@@ -38,13 +38,13 @@ export function assertCompileUpdateAudit(params: {
   expect(actual.created_context).toBeUndefined();
   expect(actual.created_on).toBeUndefined();
   expect(actual.modified_context).toEqual({
-    trace_id: context.traceID,
-    user_id: context.userID,
+    trace_id: context.traceId,
+    user_id: context.userId,
   });
   expect(actual.modified_on).toBeDefined();
 }
 
-export function assertCompileUpdateIDs(params: {
+export function assertCompileUpdateIds(params: {
   actual: any;
 }) {
   const { actual } = params;

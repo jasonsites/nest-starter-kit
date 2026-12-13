@@ -8,24 +8,24 @@ export const attribute = attributeCollection();
  * @private
  */
 function attributeCollection() {
-  const groupIDSchema = z.guid().meta({
+  const groupIdSchema = z.guid().meta({
     description: 'Group ID',
     examples: [uuidv7()],
   });
 
-  const tenantIDSchema = z.guid().meta({
+  const tenantIdSchema = z.guid().meta({
     description: 'Tenant ID',
     examples: [uuidv7()],
   });
 
-  const userIDSchema = z.guid().meta({
+  const userIdSchema = z.guid().meta({
     description: 'User ID',
     examples: [uuidv7()],
   });
 
   return {
-    groupIDSchema,
-    tenantIDSchema,
-    userIDSchema,
+    groupIdSchema,
+    tenantIdSchema,
+    userIdSchema,
   };
 }

@@ -1,8 +1,8 @@
 import { Injectable } from '@nestjs/common';
 
 import {
-  BookDTORequestCreate,
-  BookDTORequestPatch,
+  BookDtoRequestCreate,
+  BookDtoRequestPatch,
   BookModelCollectionContainer,
   BookModelItemContainer,
   BookQueryCollectionNormalized,
@@ -14,7 +14,7 @@ export class BookService {
   constructor(private readonly repository: BookRepository) {}
 
   async create(
-    dto: BookDTORequestCreate,
+    dto: BookDtoRequestCreate,
   ): Promise<BookModelItemContainer> {
     return this.repository.create(dto);
   }
@@ -39,7 +39,7 @@ export class BookService {
   }
 
   async update(
-    dto: BookDTORequestPatch,
+    dto: BookDtoRequestPatch,
     id: string,
   ): Promise<BookModelItemContainer> {
     return this.repository.update(dto, id);

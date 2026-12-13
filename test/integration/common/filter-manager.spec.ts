@@ -4,7 +4,7 @@ import { Kysely, PostgresDialect, sql } from 'kysely';
 import { Pool } from 'pg';
 import configuration from 'src/config/configuration';
 import { FilterManager, FilterMap, FilterSet } from 'src/modules/common';
-import { ContextDataFX } from 'test/fixtures';
+import { ContextDataFx } from 'test/fixtures';
 import * as mock from 'test/mocks';
 
 type DB = { sk09_filter_values: { id: number; tenant: string; score: number | null; label: string | null } };
@@ -27,7 +27,7 @@ describe('[Integration] reusable nullable and predicate filters', () => {
 
   beforeAll(async () => {
     const module = await Test.createTestingModule({
-      providers: [{ provide: ContextService, useValue: new mock.ContextService(new ContextDataFX().build()) }],
+      providers: [{ provide: ContextService, useValue: new mock.ContextService(new ContextDataFx().build()) }],
     }).compile();
     ctx = module.get(ContextService);
     await module.close();

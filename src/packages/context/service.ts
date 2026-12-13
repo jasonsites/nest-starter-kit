@@ -22,50 +22,50 @@ export class ContextService implements Context {
     this.cls.set(this.key.IDEMPOTENCY_KEY, key);
   }
 
-  getImpersonatorID(): string | undefined {
+  getImpersonatorId(): string | undefined {
     return this.cls.get(this.key.IMPERSONATOR_ID);
   }
-  setImpersonatorID(id: string): void {
+  setImpersonatorId(id: string): void {
     this.cls.set(this.key.IMPERSONATOR_ID, id);
   }
 
-  getTenantID(): string {
+  getTenantId(): string {
     const value = this.cls.get(this.key.TENANT_ID);
     if (!value) throw new Error(`"${this.key.TENANT_ID}" unset`);
     return value;
   }
-  getTenantIDUnsafe(): string | undefined {
+  getTenantIdUnsafe(): string | undefined {
     return this.cls.get(this.key.TENANT_ID);
   }
-  setTenantID(id: string): void {
+  setTenantId(id: string): void {
     this.cls.set(this.key.TENANT_ID, id);
   }
 
-  getTraceID(): string | undefined {
+  getTraceId(): string | undefined {
     return this.cls.get(this.key.CORRELATION_ID);
   }
-  setTraceID(id: string): void {
+  setTraceId(id: string): void {
     if (!id) throw new Error(`invalid id "${this.key.CORRELATION_ID}"`);
     this.cls.set(this.key.CORRELATION_ID, id);
   }
 
-  getUserID(): string {
+  getUserId(): string {
     const value = this.cls.get(this.key.USER_ID);
     if (!value) throw new Error(`"${this.key.USER_ID}" unset`);
     return value;
   }
-  getUserIDUnsafe(): string | undefined {
+  getUserIdUnsafe(): string | undefined {
     return this.cls.get(this.key.USER_ID);
   }
-  setUserID(id: string): void {
+  setUserId(id: string): void {
     this.cls.set(this.key.USER_ID, id);
   }
 
   getAuditContext(): AuditContext {
     return {
-      trace_id: this.getTraceID(),
-      impersonator_id: this.getImpersonatorID(),
-      user_id: this.getUserID(),
+      trace_id: this.getTraceId(),
+      impersonator_id: this.getImpersonatorId(),
+      user_id: this.getUserId(),
     };
   }
 }

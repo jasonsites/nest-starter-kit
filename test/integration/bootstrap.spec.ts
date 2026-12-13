@@ -4,7 +4,7 @@ import { sessionOptions } from 'src/http/session';
 import { BookRepository } from 'src/modules/book/repository';
 import { ContextService } from 'src/packages/context';
 import request from 'supertest';
-import { BookDTORequestCreateFX, ContextDataFX } from 'test/fixtures';
+import { BookDtoRequestCreateFx, ContextDataFx } from 'test/fixtures';
 import { TestHarness } from 'test/harness/harness';
 import { uuidv7 } from 'uuidv7';
 
@@ -13,7 +13,7 @@ describe('[Integration] verified session boundary', () => {
   const { headers, context } = harness;
   const jwt = new JwtService({ secret: process.env.SESSION_SECRET });
   const claims = {
-    sub: context.userID, tenant_id: context.tenantID, iss: 'nsk', aud: 'nsk-api',
+    sub: context.userId, tenant_id: context.tenantId, iss: 'nsk', aud: 'nsk-api',
     exp: Math.floor(Date.now() / 1000) + 300,
   };
   const http = () => request(harness.app.getHttpServer());
@@ -59,7 +59,7 @@ describe('[Integration] verified session boundary', () => {
   it('serves correlated health checks and authenticated Swagger UI, assets and schema', async () => {
     const health = await http().get('/health').set(headers).expect(200);
     expect(health.body.meta.status).toBe('healthy');
-    expect(health.headers[HEADER.requestID]).toBe(context.traceID);
+    expect(health.headers[HEADER.requestId]).toBe(context.traceId);
     expect(health.headers[HEADER.responseTime]).toMatch(/^\d+ms$/);
     expect(health.headers['x-content-type-options']).toBe('nosniff');
     expect(health.headers['cache-control']).toContain('no-store');
@@ -76,7 +76,7 @@ describe('[Integration] verified session boundary', () => {
   it('rejects cross-origin browser writes before the repository and permits same-origin writes', async () => {
     const create = vi.spyOn(harness.app.get(BookRepository), 'create');
     const post = () => http().post('/domain/books').set(headers).set('Host', 'localhost:9000')
-      .send(new BookDTORequestCreateFX().build());
+      .send(new BookDtoRequestCreateFx().build());
     await post().set('Origin', 'https://example.com').expect(403);
     await post().set('Origin', 'null').expect(403);
     await post().set('Sec-Fetch-Site', 'same-site').expect(403);
@@ -92,17 +92,17 @@ describe('[Integration] verified session boundary', () => {
     vi.spyOn(repo, 'create').mockImplementation(async dto => {
       const result = await create(dto);
       expect(ctx.getIdempotencyKey()).toBe(dto.data.attributes.title);
-      expect(ctx.getImpersonatorID()).toBeUndefined();
+      expect(ctx.getImpersonatorId()).toBeUndefined();
       return result;
     });
-    await Promise.all([context, new ContextDataFX().build()].map(async identity => {
+    await Promise.all([context, new ContextDataFx().build()].map(async identity => {
       const key = uuidv7();
       const { body } = await http().post('/domain/books').set(harness.headersFor(identity))
-        .set('Idempotency-Key', key).send(new BookDTORequestCreateFX().title(key).build()).expect(201);
-      expect(body.data.attributes.tenant_id).toBe(identity.tenantID);
-      expect(body.data.meta.created_context).toEqual({ user_id: identity.userID });
-      expect(body.data.meta.modified_context).toEqual({ trace_id: identity.traceID, user_id: identity.userID });
+        .set('Idempotency-Key', key).send(new BookDtoRequestCreateFx().title(key).build()).expect(201);
+      expect(body.data.attributes.tenant_id).toBe(identity.tenantId);
+      expect(body.data.meta.created_context).toEqual({ user_id: identity.userId });
+      expect(body.data.meta.modified_context).toEqual({ trace_id: identity.traceId, user_id: identity.userId });
     }));
-    expect(ctx.getTenantIDUnsafe()).toBeUndefined();
+    expect(ctx.getTenantIdUnsafe()).toBeUndefined();
   });
 });

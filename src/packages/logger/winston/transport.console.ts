@@ -20,7 +20,7 @@ export class WinstonConsoleTransport {
 
     const format = options.logger?.format === 'styled'
       ? this.formatStyled(styledKeys)
-      : this.formatJSON();
+      : this.formatJson();
 
     return new winston.transports.Console({ format });
   }
@@ -41,7 +41,7 @@ export class WinstonConsoleTransport {
       const name = info.name ? `${this.colorize(LogColor.magenta, <string>info.name)} ` : '';
       const version = info.version ? `${this.colorize(LogColor.blue, <string>info.version)} ` : '';
       const trace = (info.context as LogData['context'])?.trace_id;
-      const traceID = trace ? `${this.colorize(LogColor.yellow, trace)} ` : '';
+      const traceId = trace ? `${this.colorize(LogColor.yellow, trace)} ` : '';
       const tags = info.tags ? `${this.colorize(LogColor.pink, <string>info.tags)} ` : '';
       const source = info.source ? `${this.colorize(LogColor.cyan, `[${info.source}]`)} ` : '';
       const message = this.colorize(dynamicColor, `${info.message}`);
@@ -57,11 +57,11 @@ export class WinstonConsoleTransport {
       }, {} as { [x: string]: any });
       const data = Object.keys(formattedData).length > 0 ? `\n${JSON.stringify(formattedData, null, 2)}` : '';
 
-      return `${prefix}${level}${timestamp}${name}${version}${traceID}${tags}${source}${message}${stack}${data}`;
+      return `${prefix}${level}${timestamp}${name}${version}${traceId}${tags}${source}${message}${stack}${data}`;
     });
   }
 
-  private static formatJSON(): winston.Logform.Format {
+  private static formatJson(): winston.Logform.Format {
     return winston.format.json();
   }
 

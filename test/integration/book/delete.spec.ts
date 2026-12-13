@@ -1,17 +1,17 @@
 import { HttpStatus, INestApplication } from '@nestjs/common';
 import { Database } from 'src/database';
 import request from 'supertest';
-import { BookRecordFX } from 'test/fixtures';
+import { BookRecordFx } from 'test/fixtures';
 import { TestHarness } from 'test/harness/harness';
 import { uuidv7 } from 'uuidv7';
 
 describe('[Integration] book delete', () => {
   let app: INestApplication;
   let client: Database;
-  let resourceID: string;
+  let resourceId: string;
 
   const harness = new TestHarness();
-  const { headers, context: { tenantID } } = harness;
+  const { headers, context: { tenantId } } = harness;
 
   beforeAll(async () => {
     await harness.initialize();
@@ -20,11 +20,11 @@ describe('[Integration] book delete', () => {
 
     const record = await client
       .insertInto('book')
-      .values(new BookRecordFX().tenantID(tenantID).build())
+      .values(new BookRecordFx().tenantId(tenantId).build())
       .returningAll()
       .executeTakeFirstOrThrow();
 
-    resourceID = record.id;
+    resourceId = record.id;
   });
 
   afterEach(() => harness.reset());
@@ -46,21 +46,21 @@ describe('[Integration] book delete', () => {
     });
 
     return request(app.getHttpServer())
-      .delete(`/domain/books/${resourceID}`)
+      .delete(`/domain/books/${resourceId}`)
       .set(headers)
       .expect(HttpStatus.INTERNAL_SERVER_ERROR);
   });
 
   it('[DELETE] book delete succeeds', async () => {
     await request(app.getHttpServer())
-      .delete(`/domain/books/${resourceID}`)
+      .delete(`/domain/books/${resourceId}`)
       .set(headers)
       .expect(HttpStatus.NO_CONTENT);
 
     const [actual] = await client
       .selectFrom('book')
-      .where('id', '=', resourceID)
-      .where('tenant_id', '=', tenantID)
+      .where('id', '=', resourceId)
+      .where('tenant_id', '=', tenantId)
       .selectAll()
       .execute();
 

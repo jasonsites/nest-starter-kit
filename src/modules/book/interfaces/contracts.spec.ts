@@ -1,13 +1,13 @@
 import { attribute, model, query } from 'src/modules/common';
-import { BookEntityModelFX } from 'test/fixtures';
+import { BookEntityModelFx } from 'test/fixtures';
 import { z } from 'zod';
 
-import { collectionQuerySchema, requestDTOCreateSchema, requestDTOPatchSchema } from './request';
+import { collectionQuerySchema, requestDtoCreateSchema, requestDtoPatchSchema } from './request';
 import {
   marshalCollectionResponse,
   marshalItemResponse,
-  responseDTOCollectionSchema,
-  responseDTOItemSchema,
+  responseDtoCollectionSchema,
+  responseDtoItemSchema,
 } from './response';
 import { BookModelMarshaller } from '../repository/marshallers/model';
 
@@ -53,20 +53,20 @@ describe('native Zod 4 contracts', () => {
   });
 
   it('projects only the HTTP fields from item and collection containers', () => {
-    const data = new BookModelMarshaller().marshalModel(new BookEntityModelFX().build());
+    const data = new BookModelMarshaller().marshalModel(new BookEntityModelFx().build());
     const meta = { page: { limit: 20, offset: 0, total: 1 }, sort: [] };
     const item = { data, internal: true };
     const collection = { data: [data], meta, internal: true };
 
     expect(marshalItemResponse(item)).toStrictEqual({ data });
     expect(marshalCollectionResponse(collection)).toStrictEqual({ data: [data], meta });
-    expect(responseDTOItemSchema.safeParse(item).success).toBe(false);
-    expect(responseDTOCollectionSchema.safeParse(collection).success).toBe(false);
+    expect(responseDtoItemSchema.safeParse(item).success).toBe(false);
+    expect(responseDtoCollectionSchema.safeParse(collection).success).toBe(false);
   });
 
   it('requires complete, noncoercing response metadata even for an empty collection', () => {
     const meta = { page: { limit: 20, offset: 0, total: 0 }, sort: [] };
-    expect(responseDTOCollectionSchema.parse({ data: [], meta })).toEqual({ data: [], meta });
+    expect(responseDtoCollectionSchema.parse({ data: [], meta })).toEqual({ data: [], meta });
     for (const invalid of [
       { data: [] }, { data: [], meta: {} },
       { data: [], meta: { ...meta, page: { limit: 20, offset: 0 } } },
@@ -75,23 +75,23 @@ describe('native Zod 4 contracts', () => {
       { data: [], meta: { ...meta, sort: undefined } },
       { data: [], meta: { ...meta, filter: {} } },
       { data: [], meta, solo: false },
-    ]) expect(responseDTOCollectionSchema.safeParse(invalid).success).toBe(false);
-    expect(responseDTOItemSchema.safeParse({ data: [] }).success).toBe(false);
+    ]) expect(responseDtoCollectionSchema.safeParse(invalid).success).toBe(false);
+    expect(responseDtoItemSchema.safeParse({ data: [] }).success).toBe(false);
   });
 
   it('keeps create attributes required and updates sparse, strict and non-null', () => {
     const id = '00000000-0000-0000-0000-000000000001';
     const data = { type: 'domain_book', id, attributes: {} };
-    expect(requestDTOPatchSchema.parse({ data })).toEqual({ data });
-    expect(requestDTOCreateSchema.safeParse({ data: { type: 'domain_book', attributes: {} } }).success).toBe(false);
-    expect(requestDTOPatchSchema.safeParse({ data: { ...data, attributes: { title: null } } }).success).toBe(false);
-    expect(requestDTOPatchSchema.safeParse({ data: { ...data, attributes: { extra: true } } }).success).toBe(false);
-    expect(requestDTOPatchSchema.safeParse({ data: { ...data, extra: true } }).success).toBe(false);
+    expect(requestDtoPatchSchema.parse({ data })).toEqual({ data });
+    expect(requestDtoCreateSchema.safeParse({ data: { type: 'domain_book', attributes: {} } }).success).toBe(false);
+    expect(requestDtoPatchSchema.safeParse({ data: { ...data, attributes: { title: null } } }).success).toBe(false);
+    expect(requestDtoPatchSchema.safeParse({ data: { ...data, attributes: { extra: true } } }).success).toBe(false);
+    expect(requestDtoPatchSchema.safeParse({ data: { ...data, extra: true } }).success).toBe(false);
   });
 
   it('deliberately retains GUID acceptance rather than requiring RFC UUID variant/version bits', () => {
     expect(model.idSchema.parse('00000000-0000-0000-0000-000000000001')).toBeDefined();
-    expect(attribute.tenantIDSchema.safeParse('not-a-guid').success).toBe(false);
+    expect(attribute.tenantIdSchema.safeParse('not-a-guid').success).toBe(false);
   });
 
   it('uses finite numbers and leaves audit dates as descriptive strings', () => {

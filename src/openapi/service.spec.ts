@@ -2,12 +2,12 @@ import { INestApplication } from '@nestjs/common';
 import { ConfigService } from '@nestjs/config';
 import { Test } from '@nestjs/testing';
 import { BookController } from 'src/modules/book/controller';
-import { BookDTOQueryCollection } from 'src/modules/book/interfaces';
+import { BookDtoQueryCollection } from 'src/modules/book/interfaces';
 import { BookService } from 'src/modules/book/service';
 import { createSchemaBeforeZod4, pathsBeforeZod4 } from 'test/fixtures/book/openapi-before-zod4';
 
 import { requestInterceptor } from './query';
-import { OpenAPIService } from './service';
+import { OpenApiService } from './service';
 
 describe('Book OpenAPI contract migration', () => {
   let app: INestApplication;
@@ -27,7 +27,7 @@ describe('Book OpenAPI contract migration', () => {
   afterAll(async () => { await app?.close(); });
 
   it('preserves historical operations and status codes with the renamed Book components', () => {
-    const service = new OpenAPIService(app).buildDocument();
+    const service = new OpenApiService(app).buildDocument();
     const document = service.getDocument();
     expect(document.openapi).toBe('3.1.0');
     // Keep the original fixture intact. Only the query documentation and these references changed.
@@ -37,19 +37,19 @@ describe('Book OpenAPI contract migration', () => {
     const expected = structuredClone(pathsBeforeZod4);
     const books = expected['/books'];
     const book = expected['/books/{id}'];
-    const item = '#/components/schemas/BookDTOResponseItem';
+    const item = '#/components/schemas/BookDtoResponseItem';
     books.post.responses['201'].content['application/json'].schema.$ref = item;
     book.get.responses['200'].content['application/json'].schema.$ref = item;
     book.patch.responses['200'].content['application/json'].schema.$ref = item;
-    book.patch.requestBody.content['application/json'].schema.$ref = '#/components/schemas/BookDTORequestPatch';
-    books.get.responses['200'].content['application/json'].schema.$ref = '#/components/schemas/BookDTOResponseCollection';
+    book.patch.requestBody.content['application/json'].schema.$ref = '#/components/schemas/BookDtoRequestPatch';
+    books.get.responses['200'].content['application/json'].schema.$ref = '#/components/schemas/BookDtoResponseCollection';
     expect(paths).toEqual(expected);
     expect(Object.keys(document.components?.schemas ?? {}).sort()).toEqual([
-      'BookDTOQueryCollection',
-      'BookDTORequestCreate',
-      'BookDTORequestPatch',
-      'BookDTOResponseCollection',
-      'BookDTOResponseItem',
+      'BookDtoQueryCollection',
+      'BookDtoRequestCreate',
+      'BookDtoRequestPatch',
+      'BookDtoResponseCollection',
+      'BookDtoResponseItem',
     ]);
     expect(service.buildDocument().getDocument()).toEqual(document);
   });
@@ -64,38 +64,38 @@ describe('Book OpenAPI contract migration', () => {
         return [key, nativeMetadata(child)];
       }));
     }
-    const document = new OpenAPIService(app).buildDocument().getDocument();
-    expect(document.components?.schemas?.BookDTORequestCreate).toEqual(nativeMetadata(createSchemaBeforeZod4));
+    const document = new OpenApiService(app).buildDocument().getDocument();
+    expect(document.components?.schemas?.BookDtoRequestCreate).toEqual(nativeMetadata(createSchemaBeforeZod4));
   });
 
   it('keeps update omission and native input-transform documentation explicit', () => {
-    const schemas = new OpenAPIService(app).buildDocument().getDocument().components!.schemas as Record<string, any>;
-    const attributes = schemas.BookDTORequestPatch.properties.data.properties.attributes;
+    const schemas = new OpenApiService(app).buildDocument().getDocument().components!.schemas as Record<string, any>;
+    const attributes = schemas.BookDtoRequestPatch.properties.data.properties.attributes;
     expect(attributes.required).toBeUndefined();
     expect(attributes.additionalProperties).toBe(false);
-    expect(schemas.BookDTOQueryCollection.properties.filter.default).toEqual({});
-    expect(schemas.BookDTOQueryCollection.properties.filter.properties.title.properties.in.anyOf).toMatchObject([
+    expect(schemas.BookDtoQueryCollection.properties.filter.default).toEqual({});
+    expect(schemas.BookDtoQueryCollection.properties.filter.properties.title.properties.in.anyOf).toMatchObject([
       { type: 'array', minItems: 1, items: { type: 'string' } }, { type: 'string' },
     ]);
-    const { meta } = schemas.BookDTOResponseCollection.properties;
+    const { meta } = schemas.BookDtoResponseCollection.properties;
     expect(meta.required.sort()).toEqual(['page', 'sort']);
     expect(meta.properties.filter).toBeUndefined();
     expect(meta.properties.page.required.sort()).toEqual(['limit', 'offset', 'total']);
     expect(meta.properties.page.properties.total).toMatchObject({ type: 'integer', minimum: 0 });
     expect(meta.properties.page.properties.limit.default).toBeUndefined();
     expect(meta.properties.sort.default).toBeUndefined();
-    expect(schemas.BookDTOResponseItem.properties.data.type).toBe('object');
-    expect(schemas.BookDTOResponseCollection.properties.data.type).toBe('array');
+    expect(schemas.BookDtoResponseItem.properties.data.type).toBe('object');
+    expect(schemas.BookDtoResponseCollection.properties.data.type).toBe('array');
   });
 
   it('preserves native schemas and serialization on structured query parameters', () => {
-    const document = new OpenAPIService(app).buildDocument().getDocument();
+    const document = new OpenApiService(app).buildDocument().getDocument();
     const operation = document.paths['/books'].get!;
     expect(operation.parameters).toHaveLength(3);
     for (const name of ['filter', 'page', 'sort']) {
       expect(operation.parameters).toContainEqual({
         name, in: 'query', required: false, style: 'deepObject', explode: true,
-        schema: BookDTOQueryCollection.component.properties![name],
+        schema: BookDtoQueryCollection.component.properties![name],
       });
     }
     expect(operation.description).toContain('filter[title][in]=Dune&filter[title][in]=Foundation');

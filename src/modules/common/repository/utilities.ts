@@ -24,7 +24,7 @@ export function appendSortConditions(sq: any, sort: SortQuery) {
   return sq;
 }
 
-export function interpolateSQL(compiled: { sql: string; parameters: ReadonlyArray<unknown> }) {
+export function interpolateSql(compiled: { sql: string; parameters: ReadonlyArray<unknown> }) {
   const { sql, parameters } = compiled;
 
   const interpolated = sql.replace(/"/g, '').replace(/\$\d+/g, (match) => {
