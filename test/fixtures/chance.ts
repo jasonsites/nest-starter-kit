@@ -1,5 +1,3 @@
-import Chance from 'chance'
+import Chance from 'chance';
 
-const chance: any = new Chance()
-
-export default chance
+export const chance = new Chance();
